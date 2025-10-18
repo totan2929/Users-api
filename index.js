@@ -33,6 +33,24 @@ app.get("/users", (req, res) => {
 });
 
 
+//get user by id
+app.get("/users/:id", (req, res) => {
+    const { id } = req.params;
+    const user = users.find(user => user.id === id);
+    if (!user) {
+        return res.status(404).json({
+            message: "Usuario no encontrado",
+            timestamp: new Date().toISOString(),
+            status: "ERROR",
+        });
+    }
+    res.status(200).json({
+        message: "Usuario encontrado",
+        timestamp: new Date().toISOString(),
+        status: "SUCCESS",
+        user,
+    });
+});
 
 
 app.listen(port, () => {

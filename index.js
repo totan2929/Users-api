@@ -22,6 +22,18 @@ app.get("/", (req, res) => {
 });
 
 
+//get all users
+app.get("/users", (req, res) => {
+    res.status(200).json({
+        message: "Usuarios",
+        timestamp: new Date().toISOString(),
+        status: "SUCCESS",
+        users,
+    });
+});
+
+
+
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);

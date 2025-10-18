@@ -52,7 +52,19 @@ app.get("/users/:id", (req, res) => {
     });
 });
 
+//create new user
+app.post("/users", (req, res) => {
+    const { id, gender, name, phone, email, address, age, photoUrl } = req.body;
+    const user = { id: (users.length +1).toString(), gender, name, phone, email, address, age, photoUrl};
+    users.unshift(user);
+    res.status(201).json({
+        message: "Usuario creado",
+        timestamp: new Date().toISOString(),
+        status: "SUCCESS",
+        user,
+    });
+});
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`);
+  console.log(`Users app listening on port ${port}`);
 });

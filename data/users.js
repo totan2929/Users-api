@@ -230,7 +230,7 @@ const users = [
   {
     id: "01K7WMXNTMPDKDH2EBHME9204D",
     gender: "Male",
-    nameMale: "Ruggiero",
+    name: "Ruggiero",
 
     phone: "837-987-7652",
     email: "rmapotherl@51.la",
